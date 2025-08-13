@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fashion Lookbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      color: black;
+      background-color: white;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /*UTILITY CLASSES */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background:#8a6e4b;
+      margin: 10px auto;
+    }
+
+    /* HERO SECTION*/
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                  url('https://i.pinimg.com/736x/3e/97/67/3e9767feb6c3abc69dc82ea1e74b5e95.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;/*using root whenever there is a "--"*/
+      position: relative;
+    }
+
+    .hero-content {/*Animation for  winter collection part*/
+      animation: fadeIn 1.5s ease-out;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 4.5rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: white;
+      color: black;
+    }
+
+    /* GALLERY*/
+    .gallery {
+      padding: 5rem 0;
+      background-color: white;
+    }
+
+    .masonry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-auto-rows: 10px;
+      gap: 15px;
+    }
+
+    .masonry-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    .masonry-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    /* Different sizes for masonry items */
+    .masonry-item.small {
+      grid-row-end: span 20;
+    }
+    .masonry-item.medium {
+      grid-row-end: span 30;
+    }
+    .masonry-item.large {
+      grid-row-end: span 40;
+    }
+    .masonry-item.xlarge {
+      grid-row-end: span 50;
+    }
+
+    .masonry-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .masonry-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .masonry-item::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .masonry-item:hover::after {
+      opacity: 1;
+    }
+
+    .item-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+      color: white;
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+      z-index: 1;
+    }
+
+    .masonry-item:hover .item-caption {
+      transform: translateY(0);
+    }
+
+    .like-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: white;
+      cursor: pointer;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    }
+
+    .masonry-item:hover .like-btn {
+      opacity: 1;
+    }
+
+    .like-btn.liked {
+      color: #ff6b6b;
+      animation: heartBeat 0.5s;
+    }
+
+    /*TREND SPOTLIGHT */
+    .trends {
+      padding: 5rem 0;
+      background-color: gray;
+    }
+
+    .trends-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .trend-card {
+      background: white;
+      padding: 2rem;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .trend-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .trend-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #8a6e4b;
+    }
+
+    .trend-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: #8a6e4b;
+    }
+
+    /*ABOUT SECTION */
+    .about {
+      padding: 5rem 0;
+      background-color: white;
+    }
+
+    .about-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .about-content p {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.8;
+    }
+
+    /* STORE LOCATOR */
+    .stores {
+      padding: 5rem 0;
+      background-color: gray;
+    }
+
+    .store-card {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 2rem;
+      background: white;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .store-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .store-card p {
+      margin-bottom: 1rem;
+    }
+
+    .store-card .btn {
+      color: black;
+      border-color: black;
+      margin-top: 1rem;
+    }
+
+    .store-card .btn:hover {
+      background: black;
+      color: white;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes heartBeat {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.3); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+
+    /* ==== RESPONSIVE DESIGN ==== */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 3rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .masonry-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .btn {
+        padding: 10px 20px;
+      }
+
+      .masonry-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!--HERO SECTION-->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>WINTER COLLECTION 2025</h1>
+      <p>Discover our latest seasonal designs blending timeless elegance with contemporary style</p>
+      <a href="#gallery" class="btn">VIEW COLLECTION</a>
+    </div>
+  </section>
+
+  <!--GALLERY-->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <h2 class="section-title">The Collection</h2>
+      <div class="masonry-grid">
+        <!-- Row 1 -->
+        <div class="masonry-item medium">
+          <img src="https://i.pinimg.com/1200x/4e/e2/2e/4ee22ee4bbcc290daad0511d8e00e211.jpg" alt="Fashion look 1">
+          <div class="item-caption">Business Attire</div>
+          <button class="like-btn">❤</button>
+        </div>
+        <div class="masonry-item large">
+          <img src="https://i.pinimg.com/736x/29/73/e4/2973e461e87cc06f57cda6bcc6a07357.jpg" alt="Fashion look 2">
+          <div class="item-caption">Cargo Pants & Jacket</div>
+          <button class="like-btn">❤</button>
+        </div>
+        <div class="masonry-item small">
+          <img src="https://i.pinimg.com/736x/31/bd/c9/31bdc9eccb920b4d11e4198720fed088.jpg" alt="Fashion look 3">
+          <div class="item-caption">Casual Chic</div>
+          <button class="like-btn">❤</button>
+        </div>
+        
+        <!-- Row 2 -->
+        <div class="masonry-item xlarge">
+          <img src="https://i.pinimg.com/1200x/34/f7/6c/34f76c4b2c56bc9c02e1d200bff153af.jpg" alt="Fashion look 4">
+          <div class="item-caption">Formal Wear</div>
+          <button class="like-btn">❤</button>
+        </div>
+        <div class="masonry-item small">
+          <img src="https://i.pinimg.com/736x/77/da/a4/77daa49a8c63a81954b0bd8e320a842c.jpg" alt="Fashion look 5">
+          <div class="item-caption">Children Outfits</div>
+          <button class="like-btn">❤</button>
+        </div>
+        <div class="masonry-item medium">
+          <img src="https://i.pinimg.com/736x/0a/d3/bb/0ad3bbb232af3ee55b861f6533b82e8e.jpg" alt="Fashion look 6">
+          <div class="item-caption">Street Style</div>
+          <button class="like-btn">❤</button>
+        </div>
+        
+        <!-- Row 3 -->
+        <div class="masonry-item medium">
+          <img src="https://i.pinimg.com/1200x/64/d0/a1/64d0a1bbe531e36ee446356c71d704c2.jpg" alt="Fashion look 7">
+          <div class="item-caption">Stylish Look</div>
+          <button class="like-btn">❤</button>
+        </div>
+        <div class="masonry-item large">
+          <img src="https://i.pinimg.com/736x/7c/7e/fe/7c7efeb48949af2c8cf51447d06efb89.jpg" alt="Fashion look 8">
+          <div class="item-caption">Cute Kid's Dress</div>
+          <button class="like-btn">❤</button>
+        </div>
+        <div class="masonry-item small">
+          <img src="https://i.pinimg.com/1200x/a0/f6/63/a0f663247dc03cd09900c7ebdc233372.jpg" alt="Fashion look 9">
+          <div class="item-caption">Denim Collection</div>
+          <button class="like-btn">❤</button>
+        </div>
+      
+        <!-- Row 4 -->
+        <div class="masonry-item xlarge">
+          <img src="https://i.pinimg.com/1200x/42/ff/e1/42ffe16037f9e22104097bc915678770.jpg" alt="Fashion look 10">
+          <div class="item-caption">Bodycon Dress</div>
+          <button class="like-btn">❤</button>
+        </div>
+        <div class="masonry-item medium">
+          <img src="https://i.pinimg.com/736x/e8/68/94/e86894b070a6c1b6b51743d0fd1b5299.jpg" alt="Fashion look 11">
+          <div class="item-caption">Layered Look</div>
+          <button class="like-btn">❤</button>
+        </div>
+        <div class="masonry-item small">
+          <img src="https://i.pinimg.com/1200x/29/c6/10/29c6105e71ba5c4e4b15998cf9e27312.jpg" alt="Fashion look 12">
+          <div class="item-caption">Minimalist Style</div>
+          <button class="like-btn">❤</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TREND SPOTLIGHT -->
+  <section class="trends">
+    <div class="container">
+      <h2 class="section-title">Trend Spotlight</h2>
+      <div class="trends-grid">
+        <div class="trend-card">
+          <div class="trend-icon">👔</div>
+          <h3>Oversized Blazers</h3>
+          <p>Structured yet relaxed silhouettes that redefine power dressing for the modern era.</p>
+        </div>
+        <div class="trend-card">
+          <div class="trend-icon">👗</div>
+          <h3>Bold Patterns</h3>
+          <p>Graphic prints and unexpected color combinations that make a statement.</p>
+        </div>
+        <div class="trend-card">
+          <div class="trend-icon">🧥</div>
+          <h3>Muted Tones</h3>
+          <p>Soft, earthy palettes that bring tranquility and sophistication to your wardrobe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="about">
+    <div class="container">
+      <h2 class="section-title">About The Brand</h2>
+      <div class="about-content">
+        <p>Founded in August 2025, our brand merges elegance with modern design, delivering collections that embody sophistication and confidence. We believe in sustainable luxury and craftsmanship.</p>
+        <p>Each piece is thoughtfully designed to become a staple in your wardrobe, transcending seasonal trends while maintaining contemporary relevance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORE LOCATOR -->
+  <section class="stores">
+    <div class="container">
+      <h2 class="section-title">Find Us</h2>
+      <div class="store-card">
+        <h3>Our Flagship Store</h3>
+        <p>1927, MG Road</p>
+        <p>Bangalore-560060</p>
+        <p>Monday-Friday: 9am-11pm</p>
+        <p>Saturday-Sunday: 8am-10pm</p>
+        <a href="#" class="btn">Get Directions</a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
